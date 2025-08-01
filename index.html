@@ -2,11 +2,19 @@
 <html lang="en">
  <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" >
+  <meta name="description" content="Omnifood is an IA-powered food subscription that will make you eat healthy again, 365 days per year. It's tailored to your personal tastes and nutritional needs">
+
+  <!-- SEMPRE ADICIONAR ESSA LINHA DE CÓDIGO -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" href="img/favicon-64.png">
+  <link rel="apple-touch-icon" href="img/favicon-apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest"> 
 
   <link rel="stylesheet" href="css/general.css" />
   <link rel="stylesheet" href="css/style.css" />
-  
+  <link rel="stylesheet" href="css/queries.css" /> 
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,21 +25,30 @@
 
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script defer src="js/script.js"></script>
+  <script defer src="https://unpkg.com/smoothscroll-polyfill@0.4.4/dist/smoothscroll.min.js"></script>
 
-  <title>Omni Food</title>
+  <title>Omnifood &mdash; Never cook again!</title>
  </head>
  <body>
     <header class="header">
-      <img class="logo" src="img/omnifood-logo.png" alt="Omnifood Logo" />
+      <a href="#">
+        <img class="logo" src="img/omnifood-logo.png" alt="Omnifood Logo" />
+      </a>
       <nav class="main-nav">
         <ul class="main-nav-list">
-        <li><a class="main-nav-link" href="#"> Section 1</a></li>
-        <li><a class="main-nav-link" href="#"> Section 2</a></li>
-        <li><a class="main-nav-link" href="#"> Section 3</a></li>
-        <li><a class="main-nav-link" href="#"> Section 4</a></li>
-        <li><a class="main-nav-link nav-cta" href="#"> Section 5</a></li>
+        <li><a class="main-nav-link" href="#how">How it works</a></li>
+        <li><a class="main-nav-link" href="#meals">Meals</a></li>
+        <li><a class="main-nav-link" href="#testimonials">Testimonials</a></li>
+        <li><a class="main-nav-link" href="#pricing">Pricing</a></li>
+        <li><a class="main-nav-link nav-cta" href="#cta"> Try for free</a></li>
         </ul>
       </nav>
+
+      <button class="btn-mobile-nav">
+        <ion-icon class="icon-mobile-nav" name="menu-outline"></ion-icon>
+        <ion-icon class="icon-mobile-nav" name="close-outline"></ion-icon>
+      </button>
     </header>
 
     <main>
@@ -48,9 +65,9 @@
             nutritional needs.
             </p>
 
-            <a href="#" class="btn btn--full margin-right-s">Start eating well</a>
+            <a href="#cta" class="btn btn--full margin-right-s">Start eating well</a>
 
-            <a href="#" class="btn btn--outline">Learn more &darr;</a>
+            <a href="#how" class="btn btn--outline">Learn more &darr;</a>
 
             <div class="delivered-meals">
               <div class="delivered-imgs">
@@ -66,10 +83,15 @@
           </div>
 
           <div class="hero-img-box">
-            <img
+            <picture>
+              <source srcset="img/hero.webp" type="image/png">
+              <source srcset="img/hero-min.png" type="image/png">
+
+              <img
             src="img/hero.png"
             class="hero-img"
             alt="Woman enjoying food, meals in storage container and food bowls on a table"/>
+            </picture>
           </div>
         </div>
       </section>
@@ -87,7 +109,7 @@
         </div>
       </section>
 
-      <section class="section-how">
+      <section class="section-how" id="how">
         <div class="container">
           <span class="subheading">How it works</span>
           <h2 class="heading-secondary">
@@ -141,7 +163,7 @@
         </div>
       </section>
 
-      <section class="section-meals">
+      <section class="section-meals" id="meals">
         <div class="container center-text">
           <span class="subheading">Meals</span>
           <h2 class="heading-secondary">
@@ -227,8 +249,8 @@
         </div>
       </section>
 
-      <section class="section-testimonials">
-        <div class="testimonial-container">
+      <section class="section-testimonials" id="testimonials">
+        <div class="testimonials-container">
           <span class="subheading">Testimonials</span>
           <h2 class="heading-secondary">
               Once you try it, you can't go back
@@ -350,7 +372,7 @@
         </div>
       </section>
 
-      <section class="section-pricing">
+      <section class="section-pricing" id="pricing">
         <div class="container">
           <span class="subheading">Pricing</span>
           <h2 class="heading-secondary">
@@ -428,19 +450,104 @@
         </div>
       </section>
 
-      <section class="section-cta">
+      <section class="section-cta" id="cta">
         <div class="container">
           <div class="cta">
             <div class="cta-text-box">
               <h2 class="heading-secondary" > Get your first meal for free!</h2>
               <p class="cta-text">Healthy, tasty and hassle-free meals are waiting for you. Start eating well today. You can cancel or pause anytime. And the first meal is on us!</p>
+
+              <form class="cta-form" name="sign-up" netlify>
+                <div>
+                  <label for="full-name">Full Name</label>
+                  <input id="full-name" type="text" placeholder="Your name" name="full-name" required>
+                </div>
+
+                <div>
+                  <label for="email">Email Address</label>
+                  <input id="email" type="email" placeholder="me@example.com" name="email" required>
+                </div>
+
+                <div>
+                  <label for="select-where">Where did you hear from us?</label>
+                  <select id="select-where" name="select-where" required>
+                    <option value="">Please choose one option:</option>
+                    <option value="friends">Friends or family</option>
+                    <option value="youtube">Youtube</option>
+                    <option value="podcast">Podcast</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="others">Others</option>
+                  </select>
+                </div>
+
+                <button class="btn btn--form" >Sign up now</button>
+              </form>
             </div>
-            <div class="cta-img-box" role="img" aria-label="Woman enjoying food">
+            <div class="cta-img-box" 
+            role="img" 
+            aria-label="Woman enjoying food">
           </div>
             
           </div>
         </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="container grid grid--footer">
+        <div class="logo-col">
+          <a href="#" class="footer-logo">
+            <img class="logo" src="img/omnifood-logo.png" alt="Omnifood logo">
+          </a>
+
+          <ul class="social-links">
+            <li><a class="footer-links" href="#"><ion-icon class="social-icon" name="logo-instagram"></ion-icon></a></li>
+            <li><a class="footer-links" href="#"><ion-icon class="social-icon" name="logo-facebook"></ion-icon></a></li>
+            <li><a class="footer-links" href="#"><ion-icon class="social-icon" name="logo-twitter"></ion-icon></a></li>
+          </ul>
+
+          <p class="copyright">Copyright &copy; <span class="year">2027</span> by Omnifood</p>
+
+        </div>
+        <div class="address-col">
+          <p class="footer-heading">Contact us</p>
+          <address class="contacts">
+            <p class="address">623 Harrison St., 2nd Floor, San Francisco, CA 94107</p>
+            <p>
+              <a class="footer-links" href= "tel:415-201-6370">415-201-6370</a> <br/>
+              <a class="footer-links" href= "mailto:hello@omnifood.com">hello@omnifood.com</a>
+            </p>
+            </address>
+        </div>
+        <div class="nav-col">
+          <p class="footer-heading">Account</p>
+          <ul class="footer-nav">
+            <li><a class="footer-links" href="#">Create account</a></li>
+            <li><a class="footer-links" href="#">Sign in</a></li>
+            <li><a class="footer-links" href="#">iOS app</a></li>
+            <li><a class="footer-links" href="#">Android app</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-col">
+          <p class="footer-heading">Company</p>
+          <ul class="footer-nav">
+            <li><a class="footer-links" href="#">About Omnifood</a></li>
+            <li><a class="footer-links" href="#">For Business</a></li>
+            <li><a class="footer-links" href="#">Cooking partners</a></li>
+            <li><a class="footer-links" href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="nav-col">
+          <p class="footer-heading">Resources</p>
+          <ul class="footer-nav">
+            <li><a class="footer-links" href="#">Recipe directory</a></li>
+            <li><a class="footer-links" href="#">Help center</a></li>
+            <li><a class="footer-links" href="#">Privacy & terms</a></li>
+          </ul>
+        </div>          
+
+      </div>
+    </footer>
   </body>
 </html>
